@@ -176,8 +176,8 @@
     @keyframes pulse { 0%, 100% { transform: scale(1); opacity: .3; } 50% { transform: scale(2.2); opacity: 0; } }
 
     .hero-title {
-      font-size: clamp(52px, 8vw, 112px); font-weight: 900;
-      line-height: .93; letter-spacing: -4px; margin-bottom: 30px; max-width: 980px;
+      font-size: clamp(36px, 5vw, 72px); font-weight: 800;
+      line-height: .96; letter-spacing: -2.5px; margin-bottom: 30px; max-width: 980px;
     }
     .hero-title .row { display: block; color: var(--text); }
     .hero-title .hl { color: var(--accent); }
@@ -258,8 +258,8 @@
     .section-label::before { content: ""; width: 18px; height: 1px; background: var(--accent); }
 
     .section-title {
-      font-size: clamp(34px, 4.5vw, 58px); font-weight: 800;
-      letter-spacing: -2.5px; line-height: 1.05; margin-bottom: 16px;
+      font-size: clamp(24px, 2.8vw, 38px); font-weight: 700;
+      letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px;
     }
     .section-sub { font-size: 16px; color: var(--muted); max-width: 520px; line-height: 1.7; }
 
@@ -306,7 +306,7 @@
     }
     .nexo-logo { height: 120px; width: auto; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 10px 28px rgba(79,126,255,.28)); transition: transform .3s; }
     .nexo-logo:hover { transform: scale(1.04); }
-    .nexo-hero-title { font-size: 54px; font-weight: 900; letter-spacing: -3px; line-height: .95; margin-bottom: 8px; }
+    .nexo-hero-title { font-size: 36px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 8px; }
     .nexo-hero-sub { font-size: 14px; color: var(--muted); line-height: 1.55; }
     .nexo-badge {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
@@ -858,10 +858,6 @@
           <div class="about-card about-card--full reveal reveal-d3">
             <div class="about-num">03 / EQUIPO</div>
             <div class="team-profile">
-              <div class="team-photo-wrap">
-                <div class="team-avatar">JV</div>
-                <div class="team-photo-badge">Fundador</div>
-              </div>
               <div class="team-content">
                 <h3 style="margin-bottom:10px">Jorge Vazquez</h3>
                 <p style="margin-bottom:22px;font-size:15px;color:var(--muted);line-height:1.7">Profesional con enfoque analítico, orientado a la eficiencia operativa, la calidad del desarrollo y la mejora continua.</p>
@@ -922,21 +918,21 @@
         </div>
         <div class="clients-grid">
           <div class="client-card reveal reveal-d1">
-            <div class="client-logo-wrap"><img src="Lumi.png" alt="Grupo Luminotecnia" class="client-logo" /></div>
+            <div class="client-logo-wrap"><img src="Lumi.png" alt="Grupo Luminotecnia" class="client-logo" onerror="this.closest('.client-logo-wrap').style.display='none'" /></div>
             <div class="client-divider"></div>
             <h3>Grupo Luminotecnia</h3>
             <p>Automatización de procesos, integración entre sistemas y mayor trazabilidad operativa para su cadena de distribución.</p>
             <span class="client-tag">Industria · Distribución</span>
           </div>
           <div class="client-card reveal reveal-d2">
-            <div class="client-logo-wrap"><img src="Toyo.png" alt="Toyotoshi" class="client-logo" /></div>
+            <div class="client-logo-wrap"><img src="Toyo.png" alt="Toyotoshi" class="client-logo" onerror="this.closest('.client-logo-wrap').style.display='none'" /></div>
             <div class="client-divider"></div>
             <h3>Toyotoshi</h3>
             <p>Implementación de soluciones de soporte, sistemas internos y mejora continua de la operación automotriz y retail.</p>
             <span class="client-tag">Automotriz · Retail</span>
           </div>
           <div class="client-card reveal reveal-d3">
-            <div class="client-logo-wrap"><img src="tassos.png" alt="Tassos S.A" class="client-logo" /></div>
+            <div class="client-logo-wrap"><img src="tassos.png" alt="Tassos S.A" class="client-logo" onerror="this.closest('.client-logo-wrap').style.display='none'" /></div>
             <div class="client-divider"></div>
             <h3>Tassos S.A</h3>
             <p>Integración entre sistemas, monitoreo de procesos críticos y automatización empresarial para operaciones de manufactura.</p>
