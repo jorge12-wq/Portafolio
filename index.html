@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Solución | Tecnología para empresas</title>
+  <meta name="description" content="Tu Solución brinda soporte técnico, desarrollo de software, automatización e integración de sistemas para empresas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #050709;
+      --surface:  #090c12;
+      --card:     #0e1219;
+      --card2:    #131822;
+      --border:   rgba(255,255,255,.065);
+      --border2:  rgba(255,255,255,.11);
+      --border3:  rgba(255,255,255,.18);
+      --text:     #f1f5f9;
+      --muted:    #64748b;
+      --dim:      #334155;
+      --accent:   #4f7eff;
+      --accent2:  #3866f5;
+      --at:       rgba(79,126,255,.1);
+      --ab:       rgba(79,126,255,.22);
+      --r:        12px;
+      --r2:       18px;
+      --r3:       26px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse at 50% 0%, rgba(0,0,0,.5) 0%, transparent 65%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, rgba(0,0,0,.5) 0%, transparent 65%);
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), rgba(79,126,255,.4));
+      z-index: 2000; transition: width .1s linear;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 40px;
+      background: rgba(5,7,9,.55);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      transition: background .3s, border-color .3s;
+    }
+    .nav.scrolled { background: rgba(5,7,9,.92); border-bottom-color: var(--border2); }
+
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto; height: 68px;
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; transition: opacity .2s; }
+    .brand:hover { opacity: .82; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; letter-spacing: -.3px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .brand-name { font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -.2px; }
+    .brand-name em { font-style: normal; color: var(--accent); }
+
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-links a {
+      padding: 7px 15px; border-radius: 8px;
+      font-size: 14px; font-weight: 500; color: var(--muted);
+      transition: color .15s, background .15s; position: relative;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,.05); }
+    .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after {
+      content: ""; position: absolute; bottom: 4px; left: 50%;
+      transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 20px; border-radius: 9px;
+      background: var(--accent); color: #fff;
+      font-weight: 600; font-size: 14px;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 1px 14px rgba(79,126,255,.35);
+    }
+    .nav-cta:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(79,126,255,.45); }
+    .nav-cta svg { transition: transform .2s; }
+    .nav-cta:hover svg { transform: translateX(2px); }
+
+    .nav-hamburger {
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 5px; width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      cursor: pointer; transition: background .2s;
+    }
+    .nav-hamburger:hover { background: rgba(255,255,255,.08); }
+    .nav-hamburger span { display: block; width: 16px; height: 1.5px; background: var(--text); border-radius: 99px; transition: transform .3s, opacity .3s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+      background: rgba(5,7,9,.97); backdrop-filter: blur(20px);
+      z-index: 999; flex-direction: column; padding: 28px 24px; gap: 6px;
+      display: none; opacity: 0; transform: translateY(-6px); pointer-events: none;
+      transition: opacity .25s, transform .25s;
+    }
+    .mobile-menu.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+    .mobile-menu a {
+      padding: 14px 18px; border-radius: var(--r); font-size: 17px; font-weight: 500;
+      color: var(--muted); transition: color .2s, background .2s;
+    }
+    .mobile-menu a:hover { color: var(--text); background: rgba(255,255,255,.04); }
+    .mobile-menu-cta {
+      margin-top: 12px; background: var(--accent) !important;
+      color: #fff !important; font-weight: 600 !important;
+      border-radius: 9px !important; text-align: center; font-size: 15px !important;
+    }
+    .mobile-menu-cta:hover { background: var(--accent2) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 138px 40px 0; position: relative; overflow: hidden;
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-glow {
+      position: absolute; top: 5%; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 600px;
+      background: radial-gradient(ellipse, rgba(79,126,255,.055), transparent 65%);
+      pointer-events: none; z-index: 0;
+    }
+    .hero-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; width: 100%; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 9px;
+      background: var(--at); border: 1px solid var(--ab);
+      font-size: 11.5px; font-weight: 600; letter-spacing: .5px; color: var(--accent);
+      margin-bottom: 32px; font-family: 'JetBrains Mono', monospace;
+    }
+
+    .pulse { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .pulse::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: var(--accent); opacity: .3; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: .3; } 50% { transform: scale(2.2); opacity: 0; } }
+
+    .hero-title {
+      font-size: clamp(52px, 8vw, 112px); font-weight: 900;
+      line-height: .93; letter-spacing: -4px; margin-bottom: 30px; max-width: 980px;
+    }
+    .hero-title .row { display: block; color: var(--text); }
+    .hero-title .hl { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 18px; color: var(--muted); max-width: 520px;
+      margin-bottom: 44px; font-weight: 400; line-height: 1.72; letter-spacing: -.1px;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 72px; }
+
+    .btn-main {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 15px 28px; border-radius: 10px; background: var(--accent);
+      color: #fff; font-weight: 600; font-size: 15px;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 2px 18px rgba(79,126,255,.4);
+      position: relative; overflow: hidden;
+    }
+    .btn-main::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.15) 50%, transparent 70%); transform: translateX(-200%); transition: transform .6s; }
+    .btn-main:hover::before { transform: translateX(200%); }
+    .btn-main:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 6px 28px rgba(79,126,255,.5); }
+    .btn-main svg, .btn-main span { position: relative; z-index: 1; }
+    .btn-main svg { transition: transform .2s; }
+    .btn-main:hover svg { transform: translateX(3px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 15px 28px; border-radius: 10px;
+      border: 1px solid var(--border2); color: var(--text); font-weight: 500; font-size: 15px;
+      background: rgba(255,255,255,.03);
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .btn-ghost:hover { border-color: var(--border3); background: rgba(255,255,255,.06); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; border: 1px solid var(--border); border-radius: var(--r2);
+      overflow: hidden; background: rgba(9,12,18,.75); backdrop-filter: blur(12px);
+      width: fit-content;
+    }
+    .hero-stat { padding: 22px 36px; border-right: 1px solid var(--border); transition: background .2s; }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat:hover { background: rgba(255,255,255,.03); }
+    .stat-val { font-size: 30px; font-weight: 800; letter-spacing: -1.5px; color: var(--text); margin-bottom: 4px; line-height: 1; }
+    .stat-val span { color: var(--accent); }
+    .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 500; letter-spacing: .2px; font-family: 'JetBrains Mono', monospace; }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      padding: 17px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin-top: 72px; overflow: hidden; background: rgba(9,12,18,.6); position: relative;
+    }
+    .marquee-wrap::before, .marquee-wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 110px; z-index: 2; pointer-events: none; }
+    .marquee-wrap::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+    .marquee-wrap::after  { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+    .marquee-track { display: flex; white-space: nowrap; animation: scroll-left 40s linear infinite; }
+    @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item {
+      display: flex; align-items: center; gap: 10px; padding: 0 30px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.3px; color: var(--dim);
+      text-transform: uppercase; flex-shrink: 0; position: relative;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .marquee-item::after { content: ""; position: absolute; right: 0; top: 50%; width: 1px; height: 10px; background: var(--border2); transform: translateY(-50%); }
+    .marquee-item.accent { color: var(--accent); }
+    .marquee-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; flex-shrink: 0; opacity: .7; }
+
+    /* ── SECTIONS ── */
+    section { padding: 120px 40px; position: relative; }
+    .container { max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px; font-family: 'JetBrains Mono', monospace;
+    }
+    .section-label::before { content: ""; width: 18px; height: 1px; background: var(--accent); }
+
+    .section-title {
+      font-size: clamp(34px, 4.5vw, 58px); font-weight: 800;
+      letter-spacing: -2.5px; line-height: 1.05; margin-bottom: 16px;
+    }
+    .section-sub { font-size: 16px; color: var(--muted); max-width: 520px; line-height: 1.7; }
+
+    /* ── SERVICIOS ── */
+    #servicios { background: var(--surface); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
+    .svc {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r2);
+      padding: 38px 34px; position: relative; overflow: hidden;
+      transition: border-color .25s, background .25s, transform .25s;
+      display: flex; flex-direction: column;
+    }
+    .svc:hover { border-color: var(--border2); background: var(--card2); transform: translateY(-3px); }
+    .svc::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0; transition: opacity .3s; }
+    .svc:hover::before { opacity: .5; }
+    .svc-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 26px; }
+    .svc-icon {
+      width: 46px; height: 46px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+      background: var(--at); border: 1px solid var(--ab); color: var(--accent);
+      margin-bottom: 22px; transition: transform .25s;
+    }
+    .svc:hover .svc-icon { transform: scale(1.06); }
+    .svc h3 { font-size: 21px; font-weight: 700; letter-spacing: -.5px; margin-bottom: 12px; line-height: 1.2; }
+    .svc p { font-size: 14px; color: var(--muted); line-height: 1.75; flex: 1; }
+    .svc-link {
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 26px;
+      font-size: 13px; font-weight: 600; color: var(--accent); transition: gap .2s;
+    }
+    .svc:hover .svc-link { gap: 11px; }
+    .svc-link svg { transition: transform .2s; }
+    .svc:hover .svc-link svg { transform: translateX(3px); }
+
+    /* ── NEXO ── */
+    #proyecto { background: var(--bg); overflow: hidden; }
+
+    .nexo-grid { display: grid; grid-template-columns: 1.4fr .6fr; gap: 14px; margin-top: 56px; }
+    .nexo-main { border-radius: var(--r3); background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+    .nexo-hero-band {
+      padding: 46px 42px;
+      background: linear-gradient(135deg, rgba(79,126,255,.07) 0%, rgba(79,126,255,.02) 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 34px;
+    }
+    .nexo-logo { height: 120px; width: auto; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 10px 28px rgba(79,126,255,.28)); transition: transform .3s; }
+    .nexo-logo:hover { transform: scale(1.04); }
+    .nexo-hero-title { font-size: 54px; font-weight: 900; letter-spacing: -3px; line-height: .95; margin-bottom: 8px; }
+    .nexo-hero-sub { font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .nexo-badge {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+      padding: 4px 11px; border-radius: 7px;
+      background: var(--at); border: 1px solid var(--ab);
+      font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--accent); font-family: 'JetBrains Mono', monospace;
+    }
+    .nexo-body { padding: 38px 42px; }
+    .nexo-desc { font-size: 15.5px; color: #94a3b8; line-height: 1.75; margin-bottom: 26px; }
+    .nexo-desc strong { color: var(--text); font-weight: 600; }
+    .nexo-features { display: grid; gap: 10px; }
+    .feat {
+      display: flex; gap: 13px; align-items: flex-start;
+      padding: 15px 18px; border-radius: var(--r); background: rgba(255,255,255,.02);
+      border: 1px solid var(--border); transition: border-color .2s, background .2s;
+    }
+    .feat:hover { border-color: var(--border2); background: rgba(255,255,255,.035); }
+    .feat-check {
+      width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+      background: var(--at); border: 1px solid var(--ab);
+      display: flex; align-items: center; justify-content: center; color: var(--accent); margin-top: 1px;
+    }
+    .feat strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .feat span { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .nexo-side { display: grid; gap: 12px; }
+    .metric {
+      border-radius: var(--r2); background: var(--card); border: 1px solid var(--border);
+      padding: 20px 24px; display: flex; flex-direction: column;
+      transition: border-color .2s, transform .2s;
+    }
+    .metric:hover { border-color: var(--border2); transform: translateY(-2px); }
+    .metric-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 7px; }
+    .metric h4 { font-size: 15px; font-weight: 700; letter-spacing: -.3px; line-height: 1.2; }
+    .metric-icon {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: var(--at); border: 1px solid var(--ab);
+      display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0;
+    }
+    .metric p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+    .metric-badge {
+      display: inline-block; margin-top: 9px; padding: 2px 9px; border-radius: 5px;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      background: var(--at); color: var(--accent); border: 1px solid var(--ab);
+      align-self: flex-start; font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── NOSOTROS ── */
+    #nosotros { background: var(--surface); overflow: hidden; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 56px; }
+    .about-card {
+      border-radius: var(--r3); background: var(--card); border: 1px solid var(--border);
+      padding: 42px 38px; transition: border-color .25s;
+    }
+    .about-card:hover { border-color: var(--border2); }
+    .about-card--full { grid-column: 1 / -1; }
+    .about-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .about-card h3 { font-size: 26px; font-weight: 700; letter-spacing: -.8px; margin-bottom: 12px; line-height: 1.15; }
+    .about-card > p { font-size: 15px; color: var(--muted); margin-bottom: 26px; line-height: 1.7; }
+    .bullets { display: grid; gap: 11px; }
+    .bul { display: flex; gap: 11px; align-items: flex-start; }
+    .bul-dot {
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+      background: var(--at); border: 1px solid var(--ab);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); margin-top: 2px;
+    }
+    .bul p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    .team-profile { display: flex; gap: 34px; align-items: flex-start; }
+    .team-photo-wrap {
+      flex-shrink: 0; width: 175px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border2); box-shadow: 0 8px 28px rgba(0,0,0,.4);
+    }
+    .team-photo-wrap img { width: 100%; height: 215px; object-fit: cover; object-position: center top; filter: grayscale(15%); transition: filter .3s, transform .3s; }
+    .team-photo-wrap:hover img { filter: grayscale(0%); transform: scale(1.02); }
+    .team-avatar {
+      width: 100%; height: 215px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--at); color: var(--accent);
+      font-size: 52px; font-weight: 800; letter-spacing: -2px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .team-photo-badge {
+      text-align: center; padding: 7px;
+      background: var(--card2); font-size: 9.5px; font-weight: 700;
+      letter-spacing: 1.3px; text-transform: uppercase; color: var(--accent);
+      font-family: 'JetBrains Mono', monospace; border-top: 1px solid var(--border);
+    }
+    .team-content { flex: 1; min-width: 0; }
+
+    /* ── BENEFICIOS ── */
+    #beneficios { background: var(--bg); overflow: hidden; }
+
+    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
+    .benefit-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r2);
+      padding: 34px 30px;
+      transition: border-color .25s, transform .25s, background .25s;
+    }
+    .benefit-card:hover { border-color: var(--border2); transform: translateY(-3px); background: var(--card2); }
+    .benefit-card::before {
+      content: ""; display: block; width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px; margin-bottom: 22px;
+      transition: width .25s;
+    }
+    .benefit-card:hover::before { width: 50px; }
+    .benefit-card h3 { font-size: 19px; font-weight: 700; letter-spacing: -.4px; margin-bottom: 10px; line-height: 1.2; }
+    .benefit-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ── CLIENTES ── */
+    #clientes { background: var(--surface); overflow: hidden; }
+
+    .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
+    .client-card {
+      border-radius: var(--r2); background: var(--card); border: 1px solid var(--border);
+      padding: 30px 26px 26px; display: flex; flex-direction: column;
+      transition: border-color .25s, transform .25s, background .25s;
+    }
+    .client-card:hover { border-color: var(--border2); transform: translateY(-3px); background: var(--card2); }
+    .client-logo-wrap { min-height: 76px; display: flex; align-items: center; margin-bottom: 20px; }
+    .client-logo { width: 100%; max-width: 250px; height: 90px; object-fit: contain; filter: brightness(0) invert(1) opacity(.8); }
+    .client-divider { width: 26px; height: 1px; background: var(--border2); margin-bottom: 14px; transition: width .25s, background .25s; }
+    .client-card:hover .client-divider { width: 42px; background: var(--accent); }
+    .client-card h3 { font-size: 17px; font-weight: 700; letter-spacing: -.4px; margin-bottom: 8px; line-height: 1.2; }
+    .client-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; flex: 1; }
+    .client-tag {
+      display: inline-flex; align-items: center; gap: 5px; margin-top: 16px;
+      padding: 3px 9px; border-radius: 6px; font-size: 9.5px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--dim);
+      border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; align-self: flex-start;
+      transition: border-color .2s, color .2s;
+    }
+    .client-card:hover .client-tag { border-color: var(--ab); color: var(--accent); }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--bg); overflow: hidden; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 18px; margin-top: 56px; align-items: start; }
+    .contact-info-side { display: flex; flex-direction: column; gap: 11px; }
+
+    .contact-method {
+      display: flex; align-items: flex-start; gap: 15px;
+      padding: 20px 22px; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--r2);
+      transition: border-color .2s, transform .2s, background .2s;
+      color: inherit;
+    }
+    .contact-method:hover { border-color: var(--border2); transform: translateX(4px); background: var(--card2); }
+    .contact-method-icon {
+      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+      background: var(--at); border: 1px solid var(--ab);
+      display: flex; align-items: center; justify-content: center; color: var(--accent);
+    }
+    .contact-method-label { font-size: 10px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--dim); font-family: 'JetBrains Mono', monospace; margin-bottom: 3px; display: block; }
+    .contact-method-value { font-size: 14px; font-weight: 600; color: var(--text); display: block; }
+    .contact-method-sub { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+
+    .contact-form-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r3); padding: 46px 42px; position: relative; overflow: hidden;
+    }
+    .contact-form-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .4; }
+
+    .form-title { font-size: 24px; font-weight: 700; letter-spacing: -.5px; margin-bottom: 6px; }
+    .form-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 26px; line-height: 1.6; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 15px; }
+    .form-label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%; background: rgba(255,255,255,.03);
+      border: 1px solid var(--border2); border-radius: var(--r);
+      padding: 12px 15px; color: var(--text); font-size: 14px;
+      font-family: 'Inter', sans-serif; outline: none;
+      transition: border-color .2s, background .2s; appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--dim); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: rgba(79,126,255,.5); background: rgba(79,126,255,.04); }
+    .form-textarea { resize: vertical; min-height: 118px; line-height: 1.65; }
+    .form-select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
+    .form-select option { background: #0e1219; color: var(--text); }
+
+    .btn-submit {
+      display: inline-flex; align-items: center; gap: 9px;
+      width: 100%; justify-content: center;
+      padding: 15px 28px; border-radius: 10px;
+      background: var(--accent); color: #fff; font-weight: 600; font-size: 15px;
+      border: none; cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 2px 18px rgba(79,126,255,.35);
+      position: relative; overflow: hidden;
+    }
+    .btn-submit::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.15) 50%, transparent 70%); transform: translateX(-200%); transition: transform .6s; }
+    .btn-submit:hover::before { transform: translateX(200%); }
+    .btn-submit:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(79,126,255,.45); }
+    .btn-submit svg, .btn-submit span { position: relative; z-index: 1; }
+    .btn-submit svg { transition: transform .2s; }
+    .btn-submit:hover svg { transform: translateX(3px); }
+
+    .form-success { text-align: center; padding: 44px 20px; }
+    .form-success-icon {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--at); border: 1px solid var(--ab);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); margin: 0 auto 18px;
+    }
+    .form-success h3 { font-size: 24px; font-weight: 700; letter-spacing: -.5px; margin-bottom: 10px; }
+    .form-success p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 68px 40px 0; position: relative; z-index: 1; }
+
+    .footer-grid {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr;
+      gap: 48px; padding-bottom: 52px; border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand-wrap { display: flex; align-items: center; margin-bottom: 14px; }
+    .footer-brand-text {
+      font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -.4px;
+    }
+    .footer-brand-text em { font-style: normal; color: var(--accent); }
+    .footer-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; max-width: 255px; margin-bottom: 22px; }
+
+    .social-links { display: flex; gap: 8px; }
+    .social-link {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: rgba(255,255,255,.03); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); transition: color .2s, border-color .2s, background .2s, transform .2s;
+    }
+    .social-link:hover { color: var(--accent); border-color: var(--ab); background: var(--at); transform: translateY(-2px); }
+
+    .footer-col-title { font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+    .footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col-links li a { font-size: 13px; color: var(--muted); transition: color .2s; display: flex; align-items: center; gap: 8px; }
+    .footer-col-links li a:hover { color: var(--text); }
+    .footer-col-links li a::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--dim); flex-shrink: 0; transition: background .2s; }
+    .footer-col-links li a:hover::before { background: var(--accent); }
+
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.55; }
+    .footer-contact-item svg { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+
+    .footer-bottom { max-width: 1280px; margin: 0 auto; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer-copy { font-size: 11.5px; color: var(--dim); font-family: 'JetBrains Mono', monospace; }
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a { font-size: 11.5px; color: var(--dim); font-family: 'JetBrains Mono', monospace; transition: color .2s; }
+    .footer-legal a:hover { color: var(--muted); }
+
+    /* ── SCROLL TOP ── */
+    .scroll-top {
+      position: fixed; bottom: 28px; right: 28px; width: 38px; height: 38px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border2); color: var(--muted);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 500;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity .3s, transform .3s, background .2s, color .2s, border-color .2s;
+      pointer-events: none;
+    }
+    .scroll-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+    .scroll-top:hover { background: var(--card2); border-color: var(--ab); color: var(--accent); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: .08s; }
+    .reveal-d2 { transition-delay: .16s; }
+    .reveal-d3 { transition-delay: .24s; }
+    .reveal-d4 { transition-delay: .32s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1060px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid .svc:last-child { grid-column: 1 / -1; }
+      .nexo-grid { grid-template-columns: 1fr; }
+      .nexo-side { grid-template-columns: 1fr 1fr; }
+      .hero-stats { width: 100%; flex-wrap: wrap; }
+      .hero-stat { flex: 1; min-width: 120px; }
+      .clients-grid { grid-template-columns: 1fr 1fr; }
+      .clients-grid .client-card:last-child { grid-column: 1 / -1; }
+      .about-grid { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+
+    @media (max-width: 720px) {
+      section { padding: 80px 20px; }
+      .hero { padding: 108px 20px 0; min-height: auto; }
+      .nav { padding: 0 20px; }
+      .nav-inner { height: 62px; }
+      .brand-logo { height: 30px; }
+      .brand-name { font-size: 15px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .mobile-menu { display: flex; top: 62px; }
+      .hero-title { letter-spacing: -3px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .services-grid .svc:last-child { grid-column: auto; }
+      .hero-stats { flex-direction: column; width: 100%; }
+      .hero-stat { border-right: none !important; border-bottom: 1px solid var(--border); }
+      .hero-stat:last-child { border-bottom: none; }
+      .nexo-side { grid-template-columns: 1fr; }
+      .nexo-hero-band { flex-direction: column; gap: 20px; padding: 30px 26px; }
+      .nexo-body { padding: 26px; }
+      .nexo-logo { height: 96px; }
+      .nexo-hero-title { font-size: 42px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .clients-grid { grid-template-columns: 1fr; }
+      .clients-grid .client-card:last-child { grid-column: auto; }
+      .contact-form-card { padding: 30px 22px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .team-profile { flex-direction: column; gap: 22px; }
+      .team-photo-wrap { width: 100%; max-width: 190px; }
+      .scroll-top { bottom: 18px; right: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">TS</div>
+        <span class="brand-name">Tu <em>Solución</em></span>
+      </a>
+      <div class="nav-links">
+        <a href="#">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyecto">NEXO</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="nav-right">
+        <a href="#contacto" class="nav-cta">
+          Hablemos
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proyecto">NEXO</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#contacto" class="mobile-menu-cta">Hablemos →</a>
+  </div>
+
+  <main>
+
+    <header class="hero" id="inicio">
+      <div class="hero-glow"></div>
+      <div class="hero-inner">
+
+        <div class="hero-eyebrow reveal">
+          <span class="pulse"></span>
+          Tecnología real · Resultados concretos
+        </div>
+
+        <h1 class="hero-title reveal reveal-d1">
+          <span class="row">Hacemos que</span>
+          <span class="row">tu empresa</span>
+          <span class="row"><span class="hl">avance.</span></span>
+        </h1>
+
+        <p class="hero-sub reveal reveal-d2">
+          En <strong>Tu Solución</strong> transformamos procesos internos en herramientas claras y funcionales. Soporte técnico, sistemas a medida, automatización e integración — desde el primer día.
+        </p>
+
+        <div class="hero-actions reveal reveal-d3">
+          <a href="#contacto" class="btn-main">
+            <span>Solicitar información</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#proyecto" class="btn-ghost">Conocer NEXO</a>
+        </div>
+
+        <div class="hero-stats reveal reveal-d4">
+          <div class="hero-stat">
+            <div class="stat-val"><span>3</span>×</div>
+            <div class="stat-label">más orden operativo</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-val"><span>100</span>%</div>
+            <div class="stat-label">soluciones a medida</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-val"><span>1</span></div>
+            <div class="stat-label">punto de inicio</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-val">∞</div>
+            <div class="stat-label">posibilidades técnicas</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <div class="marquee-item accent"><span class="marquee-dot"></span>Soporte técnico</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Desarrollo web</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Automatización</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Integración entre sistemas</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Sistemas ITSM</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Gestión de tickets</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Plataformas a medida</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Trazabilidad operativa</div>
+          <div class="marquee-item accent"><span class="marquee-dot"></span>Soporte técnico</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Desarrollo web</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Automatización</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Integración entre sistemas</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Sistemas ITSM</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Gestión de tickets</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Plataformas a medida</div>
+          <div class="marquee-item"><span class="marquee-dot"></span>Trazabilidad operativa</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="servicios">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">Nuestros servicios</div>
+          <h2 class="section-title">Qué hacemos</h2>
+          <p class="section-sub">Diseñamos soluciones que ayudan a empresas a trabajar mejor — con más control, velocidad y organización.</p>
+        </div>
+        <div class="services-grid">
+          <div class="svc reveal reveal-d1">
+            <div class="svc-num">01 / SOPORTE</div>
+            <div class="svc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="22" x2="16" y2="22"/><line x1="12" y1="18" x2="12" y2="22"/><path d="M7 10l2 2 2-2M13 12h4"/></svg>
+            </div>
+            <h3>Soporte técnico</h3>
+            <p>Resolución de incidencias, mantenimiento, armado y configuración de equipos a medida según tu presupuesto, y acompañamiento técnico para usuarios y operaciones internas.</p>
+            <a href="#contacto" class="svc-link">Consultar <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="svc reveal reveal-d2">
+            <div class="svc-num">02 / DESARROLLO</div>
+            <div class="svc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+            </div>
+            <h3>Desarrollo de sistemas</h3>
+            <p>Creamos páginas web, sistemas empresariales, paneles administrativos y herramientas diseñadas según la necesidad de cada cliente.</p>
+            <a href="#contacto" class="svc-link">Consultar <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="svc reveal reveal-d3">
+            <div class="svc-num">03 / INTEGRACIÓN</div>
+            <div class="svc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6h7M6 8.5v7M18 8.5v7M8.5 18h7"/></svg>
+            </div>
+            <h3>Integración y automatización</h3>
+            <p>Conectamos procesos y plataformas para reducir trabajo manual, mejorar la visibilidad y optimizar la operación del negocio.</p>
+            <a href="#contacto" class="svc-link">Consultar <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyecto">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">Proyecto destacado</div>
+          <h2 class="section-title">NEXO</h2>
+          <p class="section-sub">Plataforma diseñada para centralizar tickets, procesos internos y trazabilidad operativa.</p>
+        </div>
+        <div class="nexo-grid">
+          <div class="nexo-main reveal reveal-d1">
+            <div class="nexo-hero-band">
+              <div>
+                <p class="nexo-hero-title">NEXO</p>
+                <p class="nexo-hero-sub">Plataforma ITSM y gestión interna para empresas</p>
+                <div class="nexo-badge">· Plataforma Enterprise</div>
+              </div>
+            </div>
+            <div class="nexo-body">
+              <p class="nexo-desc"><strong>NEXO</strong> centraliza solicitudes, incidentes y procesos empresariales en una sola plataforma. Pensado para empresas que necesitan orden, seguimiento y visibilidad real entre distintas áreas.</p>
+              <div class="nexo-features">
+                <div class="feat"><div class="feat-check"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>Mesa de ayuda</strong><span>Gestión de tickets con prioridades, seguimiento, comentarios, adjuntos y control de tiempos.</span></div></div>
+                <div class="feat"><div class="feat-check"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>Gestión de cambios y problemas</strong><span>Registro y análisis estructurado de incidentes, aprobaciones y procesos internos.</span></div></div>
+                <div class="feat"><div class="feat-check"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>Workflow Builder</strong><span>Editor visual para construir procesos personalizados según la necesidad del negocio.</span></div></div>
+                <div class="feat"><div class="feat-check"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>Integración entre sistemas</strong><span>Monitoreo de operaciones críticas y trazabilidad del flujo entre distintas plataformas.</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="nexo-side reveal reveal-d2">
+            <div class="metric"><div class="metric-top"><h4>Reportes y dashboards</h4><div class="metric-icon"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12V5M6 12V2M10 12V8"/></svg></div></div><p>Indicadores de rendimiento y métricas por agente, categoría y período.</p><span class="metric-badge">Analytics</span></div>
+            <div class="metric"><div class="metric-top"><h4>Multi-tenant</h4><div class="metric-icon"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="5" height="5"/><rect x="7.5" y="1.5" width="5" height="5"/><rect x="1.5" y="7.5" width="5" height="5"/><rect x="7.5" y="7.5" width="5" height="5"/></svg></div></div><p>Preparado para múltiples organizaciones con información separada y segura.</p><span class="metric-badge">Escalable</span></div>
+            <div class="metric"><div class="metric-top"><h4>Seguridad y acceso</h4><div class="metric-icon"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="9" height="7" rx="1"/><path d="M4.5 6V4a2.5 2.5 0 0 1 5 0v2"/></svg></div></div><p>Control por roles y autenticación segura orientada a entornos empresariales.</p><span class="metric-badge">Enterprise</span></div>
+            <div class="metric"><div class="metric-top"><h4>Valor para la empresa</h4><div class="metric-icon"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l3-3 2 2 5-5M10 4h2v2"/></svg></div></div><p>Más orden, trazabilidad y una operación interna mejor conectada.</p><span class="metric-badge">ROI Real</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">Sobre nosotros</div>
+          <h2 class="section-title">Una empresa<br>enfocada en resultados</h2>
+          <p class="section-sub">No solo desarrollamos herramientas. Creamos soluciones que ayudan a empresas a organizar mejor su operación.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card reveal reveal-d1">
+            <div class="about-num">01 / PROPUESTA</div>
+            <h3>Por qué elegirnos</h3>
+            <p>Combinamos visión técnica, enfoque práctico y comprensión del negocio para construir soluciones útiles, modernas y sostenibles.</p>
+            <div class="bullets">
+              <div class="bul"><div class="bul-dot"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Entendemos procesos internos y necesidades reales.</p></div>
+              <div class="bul"><div class="bul-dot"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Desarrollamos soluciones adaptadas al trabajo diario de cada empresa.</p></div>
+              <div class="bul"><div class="bul-dot"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Brindamos acompañamiento claro, profesional y orientado a resultados.</p></div>
+            </div>
+          </div>
+          <div class="about-card reveal reveal-d2">
+            <div class="about-num">02 / VISIÓN</div>
+            <h3>Nuestra propuesta</h3>
+            <p>Queremos ser el aliado tecnológico de empresas que buscan más control, mejor integración y una operación más eficiente.</p>
+            <div class="bullets">
+              <div class="bul"><div class="bul-dot"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Optimización de procesos internos.</p></div>
+              <div class="bul"><div class="bul-dot"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Automatización de tareas repetitivas.</p></div>
+              <div class="bul"><div class="bul-dot"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Mayor visibilidad, trazabilidad y eficiencia operativa.</p></div>
+            </div>
+          </div>
+          <div class="about-card about-card--full reveal reveal-d3">
+            <div class="about-num">03 / EQUIPO</div>
+            <div class="team-profile">
+              <div class="team-photo-wrap">
+                <div class="team-avatar">JV</div>
+                <div class="team-photo-badge">Fundador</div>
+              </div>
+              <div class="team-content">
+                <h3 style="margin-bottom:10px">Jorge Vazquez</h3>
+                <p style="margin-bottom:22px;font-size:15px;color:var(--muted);line-height:1.7">Profesional con enfoque analítico, orientado a la eficiencia operativa, la calidad del desarrollo y la mejora continua.</p>
+                <div class="bullets">
+                  <div class="bul"><div class="bul-dot"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Desarrollo de soluciones tecnológicas alineadas a objetivos de negocio.</p></div>
+                  <div class="bul"><div class="bul-dot"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Enfoque en eficiencia, orden operativo y buenas prácticas de desarrollo.</p></div>
+                  <div class="bul"><div class="bul-dot"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Adaptabilidad, trabajo colaborativo y compromiso con resultados concretos.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">Por qué elegirnos</div>
+          <h2 class="section-title">Ventajas que marcan<br>la diferencia</h2>
+          <p class="section-sub">No somos una empresa de tecnología genérica. Trabajamos cerca de tu operación para entregar resultados concretos.</p>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-card reveal reveal-d1">
+            <h3>Implementación rápida</h3>
+            <p>Comenzamos en días, no en meses. Entregamos resultados tangibles desde las primeras semanas de trabajo.</p>
+          </div>
+          <div class="benefit-card reveal reveal-d2">
+            <h3>Experiencia empresarial</h3>
+            <p>Conocemos los procesos reales de las empresas. No teorizamos: trabajamos con lo que ya existe y lo mejoramos.</p>
+          </div>
+          <div class="benefit-card reveal reveal-d3">
+            <h3>Soluciones 100% a medida</h3>
+            <p>Nada genérico ni envasado. Cada solución se diseña y construye según la operación específica de tu empresa.</p>
+          </div>
+          <div class="benefit-card reveal reveal-d1">
+            <h3>Soporte continuo</h3>
+            <p>Estamos disponibles antes, durante y después de cada proyecto. El acompañamiento no termina con la entrega.</p>
+          </div>
+          <div class="benefit-card reveal reveal-d2">
+            <h3>Integración real</h3>
+            <p>Conectamos lo que ya tenés: sistemas internos, plataformas externas, APIs y herramientas de gestión. Sin migraciones disruptivas.</p>
+          </div>
+          <div class="benefit-card reveal reveal-d3">
+            <h3>Precio competitivo</h3>
+            <p>Calidad de desarrollo sin los costos de una consultora grande. Transparencia total en presupuestos y alcances.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clientes">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">Clientes y aliados</div>
+          <h2 class="section-title">Empresas con las<br>que trabajamos</h2>
+          <p class="section-sub">Soluciones tecnológicas pensadas para integrarse a operaciones reales, optimizar procesos y dar mayor visibilidad al negocio.</p>
+        </div>
+        <div class="clients-grid">
+          <div class="client-card reveal reveal-d1">
+            <div class="client-logo-wrap"><img src="Lumi.png" alt="Grupo Luminotecnia" class="client-logo" /></div>
+            <div class="client-divider"></div>
+            <h3>Grupo Luminotecnia</h3>
+            <p>Automatización de procesos, integración entre sistemas y mayor trazabilidad operativa para su cadena de distribución.</p>
+            <span class="client-tag">Industria · Distribución</span>
+          </div>
+          <div class="client-card reveal reveal-d2">
+            <div class="client-logo-wrap"><img src="Toyo.png" alt="Toyotoshi" class="client-logo" /></div>
+            <div class="client-divider"></div>
+            <h3>Toyotoshi</h3>
+            <p>Implementación de soluciones de soporte, sistemas internos y mejora continua de la operación automotriz y retail.</p>
+            <span class="client-tag">Automotriz · Retail</span>
+          </div>
+          <div class="client-card reveal reveal-d3">
+            <div class="client-logo-wrap"><img src="tassos.png" alt="Tassos S.A" class="client-logo" /></div>
+            <div class="client-divider"></div>
+            <h3>Tassos S.A</h3>
+            <p>Integración entre sistemas, monitoreo de procesos críticos y automatización empresarial para operaciones de manufactura.</p>
+            <span class="client-tag">Manufactura · Integración</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">Contacto directo</div>
+          <h2 class="section-title">Hablemos de tu<br>próximo proyecto</h2>
+          <p class="section-sub">Completá el formulario o contactanos directamente. Respondemos en menos de 24 horas.</p>
+        </div>
+        <div class="contact-grid">
+
+          <div class="contact-info-side reveal reveal-d1">
+            <a href="https://wa.me/595984317550?text=Hola,%20me%20interesa%20saber%20m%C3%A1s%20sobre%20sus%20servicios" class="contact-method" target="_blank" rel="noopener">
+              <div class="contact-method-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+              </div>
+              <div>
+                <span class="contact-method-label">WhatsApp</span>
+                <span class="contact-method-value">0984 317 550</span>
+                <span class="contact-method-sub">Respondemos en horario laboral</span>
+              </div>
+            </a>
+            <a href="mailto:tusoluciondesdeelpuntouno@gmail.com" class="contact-method">
+              <div class="contact-method-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+              </div>
+              <div>
+                <span class="contact-method-label">Email</span>
+                <span class="contact-method-value">tusoluciondesdeelpuntouno@gmail.com</span>
+                <span class="contact-method-sub">Respuesta en menos de 24 horas</span>
+              </div>
+            </a>
+            <div class="contact-method" style="cursor:default">
+              <div class="contact-method-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <span class="contact-method-label">Ubicación</span>
+                <span class="contact-method-value">Asunción, Paraguay</span>
+                <span class="contact-method-sub">Atendemos clientes en todo el país</span>
+              </div>
+            </div>
+            <div class="contact-method" style="cursor:default">
+              <div class="contact-method-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <span class="contact-method-label">Horario</span>
+                <span class="contact-method-value">Lun – Vie: 8:00 – 18:00</span>
+                <span class="contact-method-sub">Soporte urgente disponible fuera de horario</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card reveal reveal-d2">
+            <form id="contactForm">
+              <p class="form-title">Envianos tu consulta</p>
+              <p class="form-subtitle">Contanos sobre tu proyecto y te respondemos con una propuesta inicial sin costo.</p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="nombre">Nombre completo</label>
+                  <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Juan García" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="email">Email</label>
+                  <input class="form-input" type="email" id="email" name="email" placeholder="juan@empresa.com" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="empresa">Empresa</label>
+                  <input class="form-input" type="text" id="empresa" name="empresa" placeholder="Mi Empresa S.A." />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="servicio">Servicio de interés</label>
+                  <select class="form-select" id="servicio" name="servicio">
+                    <option value="" disabled selected>Seleccioná una opción</option>
+                    <option>Soporte técnico</option>
+                    <option>Desarrollo de sistemas</option>
+                    <option>Integración y automatización</option>
+                    <option>Plataforma NEXO</option>
+                    <option>Consultoría general</option>
+                    <option>Otro</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mensaje">Mensaje</label>
+                <textarea class="form-textarea" id="mensaje" name="mensaje" placeholder="Contanos brevemente qué necesitás o qué problema querés resolver..." required></textarea>
+              </div>
+              <input type="text" name="_honeypot" style="display:none" tabindex="-1" autocomplete="off" />
+              <button type="submit" class="btn-submit">
+                <span>Enviar mensaje</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+            <div class="form-success" id="formSuccess" style="display:none">
+              <div class="form-success-icon">
+                <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><path d="M5 14l6 6 12-12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>¡Mensaje enviado!</h3>
+              <p>Gracias por contactarnos. Te respondemos en menos de 24 horas con una propuesta inicial.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-wrap">
+          <div class="footer-brand-text">Tu <em>Solución</em></div>
+        </div>
+        <p class="footer-desc">Tecnología que transforma la operación interna de empresas. Soporte, desarrollo, automatización e integración desde el primer día.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="LinkedIn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="GitHub">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Navegación</p>
+        <ul class="footer-col-links">
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyecto">NEXO</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#clientes">Clientes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Servicios</p>
+        <ul class="footer-col-links">
+          <li><a href="#servicios">Soporte técnico</a></li>
+          <li><a href="#servicios">Desarrollo web</a></li>
+          <li><a href="#servicios">Sistemas empresariales</a></li>
+          <li><a href="#servicios">Automatización</a></li>
+          <li><a href="#servicios">Integración entre sistemas</a></li>
+          <li><a href="#proyecto">Plataforma NEXO</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Contacto</p>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          tusoluciondesdeelpuntouno@gmail.com
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          0984 317 550
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Asunción, Paraguay
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Lun – Vie: 8:00 – 18:00
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Tu Solución · Todos los derechos reservados</span>
+      <div class="footer-legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Volver arriba">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M3 8l5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+      });
+    }, { threshold: .07, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const h = a.getAttribute('href');
+        if (h === '#') { e.preventDefault(); closeMobileMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        const t = document.querySelector(h);
+        if (t) { e.preventDefault(); closeMobileMenu(); t.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    const nav       = document.getElementById('nav');
+    const progress  = document.getElementById('progressBar');
+    const scrollBtn = document.getElementById('scrollTop');
+    const sections  = document.querySelectorAll('section[id], header[id]');
+    const navLinks  = document.querySelectorAll('.nav-links a');
+
+    function updateActiveNav() {
+      let current = '';
+      sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 130) current = sec.id; });
+      navLinks.forEach(a => {
+        const href = a.getAttribute('href').replace('#', '');
+        a.classList.toggle('active', href === current || (href === '' && current === 'inicio'));
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrolled  = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (maxScroll > 0 ? (scrolled / maxScroll) * 100 : 0) + '%';
+      nav.classList.toggle('scrolled', scrolled > 20);
+      scrollBtn.classList.toggle('visible', scrolled > 400);
+      updateActiveNav();
+    }, { passive: true });
+
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
